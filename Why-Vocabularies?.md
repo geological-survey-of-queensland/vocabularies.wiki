@@ -24,13 +24,13 @@ GDMP is implementing a data catalogue: A single catalogue of all data – digita
 ![GSQ Vocabulary Context](https://github.com/geological-survey-of-queensland/vocabularies/blob/master/gsq-data-catalogue-concept.png)
 
 The four components of the data catalogue are:
-1. Standardised data schemas (data profiles) - agreed models of data classes, their attributes, and relationships.
-2. Controlled vocabularies - agreed sets of terms to enable data to be shared and reused across application, enterprise, and community boundaries.
-3. Persistent identifiers - a long-lasting reference to a digital resource such as a document, file, web page, or other object.
-4. Linked data - connecting related data so that a person or machine can explore the web of data.  With linked data, when you have some of it, you can find other, related, data.
+1. **Standardised data schemas** (data profiles) - agreed models of data classes, their attributes, and relationships.
+2. **Controlled vocabularies** - agreed sets of terms to enable data to be shared and reused across application, enterprise, and community boundaries.
+3. **Persistent identifiers** - a long-lasting reference to a digital resource such as a document, file, web page, or other object.
+4. **Linked data** - connecting related data so that a person or machine can explore the web of data.  With linked data, when you have some of it, you can find other, related, data.
 
 ## Understanding vocabularies
-Q. Why do we need a vocabulary?
+Q. Why do we need a vocabulary?  
 A. To enable information discovery & exchange both human and machine.
 
 ### What have vocabularies ever done for me?
