@@ -20,7 +20,7 @@ The goal of GSQ's Geoscience Data Modernisation Project (GDMP) is to unlock the 
 #Data Catalogue
 GDMP is implementing a data catalogue: A single catalogue of all data – digital, physical, federated.
 
-![GSQ Vocabulary Context](https://github.com/geological-survey-of-queensland/vocabularies/blob/master/vocabulary_context_diagram.png)
+![GSQ Vocabulary Context](https://github.com/geological-survey-of-queensland/vocabularies/blob/master/gsq-data-catalogue-concept.png)
 
 The four components of the data catalogue are:
 1. Standardised data schemas (data profiles) - agreed models of data classes, their attributes, and relationships.
