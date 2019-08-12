@@ -33,7 +33,7 @@ The four components of the data catalogue are:
 
 ## Understanding vocabularies
 Q. Why do we need a vocabulary?  
-A. To enable information discovery & exchange both human and machine.
+A. To enable information discovery & exchange for both human and machine.
 
 ### What have vocabularies ever done for me?
 
