@@ -51,7 +51,7 @@ A. To enable information discovery & exchange for both human and machine.
 2. Harvest from lookup lists from existing systems (e.g. MERLIN, GEM)
 3. Use the [SKOS](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) notation to create the vocabulary
 4. Save the vocabulary in the [Turtle (TTL) syntax](https://en.wikipedia.org/wiki/Turtle_(syntax))
-5. Publish the vocabulary - see the home page of this vocabulary repository for instructions
+5. Publish the vocabulary - see the [home page](https://github.com/geological-survey-of-queensland/vocabularies) of this vocabulary repository for instructions
 
 ## See also
 
