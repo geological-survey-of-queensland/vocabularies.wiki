@@ -17,7 +17,7 @@ The goal of GSQ's Geoscience Data Modernisation Project (GDMP) is to unlock the 
 |Multiple metadata repositories|One metadata repository|
 |Designed for humans|Designed for humans and computers|
 
-# Data Catalogue
+## Data Catalogue
 
 GDMP is implementing a data catalogue: A single catalogue of all data – digital, physical, federated.
 
@@ -29,8 +29,19 @@ The four components of the data catalogue are:
 3. Persistent identifiers - a long-lasting reference to a digital resource such as a document, file, web page, or other object.
 4. Linked data - connecting related data so that a person or machine can explore the web of data.  With linked data, when you have some of it, you can find other, related, data.
 
+## Understanding vocabularies
+Q. Why do we need a vocabulary?
+A. To enable information discovery & exchange both human and machine.
 
-# See also
+### What have vocabularies ever done for me?
+
+* Vocabularies provide a simple way to talk about things, their properties, inter-relationships, and categories
+* Vocabularies cater for preferred and variant terms
+* Vocabularies remove ambiguity through notes and descriptions
+* Vocabularies allow data to be linked to and/or merged with other data, enabling data sources to be distributed across the web, but still be meaningfully composed and integrated
+
+
+## See also
 
 **DCAT** increases the discoverability of datasets by describing datasets in a catalog using a standard model and vocabulary https://w3c.github.io/dxwg/dcat/
 
