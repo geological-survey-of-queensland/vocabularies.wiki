@@ -43,10 +43,10 @@ A. To enable information discovery & exchange for both human and machine.
 * Vocabularies allow data to be linked to and/or merged with other data, enabling data sources to be distributed across the web, but still be meaningfully composed and integrated
 
 ### How to we create vocabularies?
-1. Always first look for international or national vocabularies at such places as:
-    a. Research Vocabularies Australia https://vocabs.ands.org.au/
-    b. Geoscience Australia http://ldweb.ga.gov.au/def/voc/ga/
-    c. ISO 19115 https://geo-ide.noaa.gov/wiki/index.php?title=ISO_19115_and_19115-2_CodeList_Dictionaries
+1. Always first look for international or national vocabularies at such places as:  
+    a. Research Vocabularies Australia https://vocabs.ands.org.au/  
+    b. Geoscience Australia http://ldweb.ga.gov.au/def/voc/ga/  
+    c. ISO 19115 https://geo-ide.noaa.gov/wiki/index.php?title=ISO_19115_and_19115-2_CodeList_Dictionaries  
     d. Basel Register https://bartoc.org/  
 2. Harvest from lookup lists from existing systems (e.g. MERLIN, GEM)
 3. Use the [SKOS](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) notation to create the vocabulary
