@@ -17,7 +17,7 @@ The goal of GSQ's Geoscience Data Modernisation Project (GDMP) is to unlock the 
 |Multiple metadata repositories|One metadata repository|
 |Designed for humans|Designed for humans and computers|
 
-#Data Catalogue
+# Data Catalogue
 
 GDMP is implementing a data catalogue: A single catalogue of all data – digital, physical, federated.
 
@@ -30,7 +30,7 @@ The four components of the data catalogue are:
 4. Linked data - connecting related data so that a person or machine can explore the web of data.  With linked data, when you have some of it, you can find other, related, data.
 
 
-#See also
+# See also
 
 **DCAT** increases the discoverability of datasets by describing datasets in a catalog using a standard model and vocabulary https://w3c.github.io/dxwg/dcat/
 
