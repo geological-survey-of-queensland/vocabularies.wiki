@@ -5,7 +5,9 @@ If data is the currency of trade for GSQ, then that data must be:
 * Usable
 * Managed at a sustainable cost
 
-The goal of GSQ's Geoscience Data Modernisation Project (GDMP) is to unlock the full value of geoscience data to enable industry success. GDMP is transforming GSQ from the as-is to the to-be state.
+To achieve these five objectives, GSQ launched the Geoscience Data Modernisation Project (GDMP). GDMP's goal is to unlock the full value of geoscience data to enable industry success. 
+
+GDMP is transforming GSQ from the _as-is_ to the _to-be_ state.
 
 |As is|To Be|
 |--|--|
@@ -19,7 +21,7 @@ The goal of GSQ's Geoscience Data Modernisation Project (GDMP) is to unlock the 
 
 ## Data Catalogue
 
-GDMP is implementing a data catalogue: A single catalogue of all data – digital, physical, federated.
+One of the key components that GDMP is implementing is a **data catalogue**: _A single catalogue of all data – digital, physical, federated._
 
 ![GSQ Vocabulary Context](https://github.com/geological-survey-of-queensland/vocabularies/blob/master/gsq-data-catalogue-concept.png)
 
@@ -40,6 +42,16 @@ A. To enable information discovery & exchange both human and machine.
 * Vocabularies remove ambiguity through notes and descriptions
 * Vocabularies allow data to be linked to and/or merged with other data, enabling data sources to be distributed across the web, but still be meaningfully composed and integrated
 
+### How to we create vocabularies?
+1. Always first look for international or national vocabularies at such places as:
+    a. Research Vocabularies Australia https://vocabs.ands.org.au/
+    b. Geoscience Australia http://ldweb.ga.gov.au/def/voc/ga/
+    c. ISO 19115 https://geo-ide.noaa.gov/wiki/index.php?title=ISO_19115_and_19115-2_CodeList_Dictionaries
+    d. Basel Register https://bartoc.org/  
+2. Harvest from lookup lists from existing systems (e.g. MERLIN, GEM)
+3. Use the [SKOS](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) notation to create the vocabulary
+4. Save the vocabulary in the [Turtle (TTL) syntax](https://en.wikipedia.org/wiki/Turtle_(syntax))
+5. Publish the vocabulary - see the home page of this vocabulary repository for instructions
 
 ## See also
 
