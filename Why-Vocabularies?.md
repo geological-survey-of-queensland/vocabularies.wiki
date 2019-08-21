@@ -12,6 +12,7 @@ GDMP is transforming GSQ from the _as-is_ to the _to-be_ state.
 |As is|To Be|
 |--|--|
 |Variety of geoscience subjects|Standard representation of concepts|
+|Restrictive database reference tables|Universally available lookups|
 |Heterogeneous data structures|Linked data structures – standards based|
 |Diverse terminology|Controlled vocabularies|
 |Database primary keys|Universally unique persistent identifiers|
@@ -37,21 +38,22 @@ A. To enable information discovery & exchange for both human and machine.
 
 ### What have vocabularies ever done for me?
 
-* Vocabularies provide a simple way to talk about things, their properties, inter-relationships, and categories
+* Vocabularies provide a common way to talk about things, their properties, inter-relationships, and categories
 * Vocabularies cater for preferred and variant terms
 * Vocabularies remove ambiguity through notes and descriptions
-* Vocabularies allow data to be linked to and/or merged with other data, enabling data sources to be distributed across the web, but still be meaningfully composed and integrated
+* Vocabularies allow data to be linked to and/or merged with other data by referencing common terms
 
 ### How to we create vocabularies?
-1. Always first look for international or national vocabularies at such places as:  
+1. Talk to the GSQ Geoscience Information team. They will be able to help and guide.
+1. Look for international or national vocabularies at such places as:  
     a. Research Vocabularies Australia https://vocabs.ands.org.au/  
-    b. Geoscience Australia http://ldweb.ga.gov.au/def/voc/ga/  
-    c. ISO 19115 https://geo-ide.noaa.gov/wiki/index.php?title=ISO_19115_and_19115-2_CodeList_Dictionaries  
-    d. Basel Register https://bartoc.org/  
-2. Harvest from lookup lists from existing systems (e.g. MERLIN, GEM)
-3. Use the [SKOS](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) notation to create the vocabulary
-4. Save the vocabulary in the [Turtle (TTL) syntax](https://en.wikipedia.org/wiki/Turtle_(syntax))
-5. Publish the vocabulary - see the [home page](https://github.com/geological-survey-of-queensland/vocabularies) of this vocabulary repository for instructions
+    a. Geoscience Australia http://ldweb.ga.gov.au/def/voc/ga/  
+    a. ISO 19115 https://geo-ide.noaa.gov/wiki/index.php?title=ISO_19115_and_19115-2_CodeList_Dictionaries  
+    a. Basel Register https://bartoc.org/  
+1. Harvest from lookup lists from existing systems (e.g. MERLIN, GEM)
+1. Use the [SKOS](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) notation to create the vocabulary
+1. Save the vocabulary in the [Turtle (TTL) syntax](https://en.wikipedia.org/wiki/Turtle_(syntax))
+1. Publish the vocabulary - see the [home page](https://github.com/geological-survey-of-queensland/vocabularies) of this vocabulary repository for instructions
 
 ## See also
 
