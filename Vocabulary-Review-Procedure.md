@@ -4,10 +4,10 @@
 
 ## 2. Verify that the vocabulary name is appropriate
 1. Verify that the vocabulary name reflects the vocabulary content.
-1. Use only plain English words. 
-1. If the vocabulary is about GSQ-only concepts, then the name must start with "GSQ",  
+2. Use only plain English words. 
+3. If the vocabulary is about GSQ-only concepts, then the name must start with "GSQ",  
   e.g. `GSQ Dataset Theme`.
-1. If the vocabulary is about universal concepts, then do not prefix with "GSQ",  
+4. If the vocabulary is about universal concepts, then do not prefix with "GSQ",  
   e.g. `Earth Science Data Category`.
 
 ## 3. Validate the vocabulary URI
@@ -15,9 +15,9 @@
   'http://' + `namespace` + '/' `ID`  
     * Where `namespace` is the Linked data Working Group Definitional Item namespace, `http://linked.data.gov.au/def/`   
         e.g. `http://linked.data.gov.au/def/gsq-dataset-theme`  
-1. The vocab `ID` within its URI must be:  
-  * All lower case ASCII characters - letters and numbers only  
-  * No spaces - use hyphens in place of spaces  
+2. The vocab `ID` within its URI must be:  
+    * All lower case ASCII characters - letters and numbers only  
+    * No spaces - use hyphens in place of spaces  
   e.g. `earth-science-data-category`  
 
 ## 4. Validate the RDF prefix
@@ -29,7 +29,7 @@
 
 ## 5. Validate the Concept Scheme
 1. The vocabulary must include one and only one concept scheme.  
-1. The concept scheme must be described in the form:  
+2. The concept scheme must be described in the form:  
 ```
 gsqtheme:conceptScheme a skos:ConceptScheme ;
     skos:prefLabel "Geoscience Dataset Theme"@en ;
@@ -39,34 +39,59 @@ gsqtheme:conceptScheme a skos:ConceptScheme ;
     [additional-properties] .
 ```
 3. First line - Declaration:  
-  * The declaration must be of the form:  
+    * The declaration must be of the form:  
   `prefix` + ":conceptScheme a skos:ConceptScheme ;"  
 4. Second line - Vocab Title:  
-  * The `title` must be of the form:  
+    * The `title` must be of the form:  
   'skos:prefLabel "' + `title` + '"@en ;'  
   e.g. `skos:prefLabel "Data Access Rights"@en ;`  
-  * The `title` must be in proper case (every word starts with a capital).  
+    * The `title` must be in proper case (every word starts with a capital).  
 5. Third line - Definition:  
-  * The `definition` must be of the form:  
+    * The `definition` must be of the form:  
   'skos:definition "' + `definition` + '"@en ;'  
-  * Use plain English to describe the content of the vocabulary.  
+    * Use plain English to describe the content of the vocabulary.  
 6. Fourth line - Created:  
-  * The `created` date must be the date that the vocabulary was created.  
-  * The `created` must be of the form:  
+    * The `created` date must be the date that the vocabulary was created.  
+    * The `created` must be of the form:  
   'dcterms:created "' + `date` + '"^^xsd:date .'  
   e.g. dcterms:created "2019-03-06"^^xsd:date .  
-  * The date format must be in the form `YYYY-MM-DD`.   
-  * Note: You may use a `dateTime` instead of a `date` in the form `YYY-MM-DDTHH:MM:SS^^xsd:dateTime`  
+    * The date format must be in the form `YYYY-MM-DD`.   
+    * Note: You may use a `dateTime` instead of a `date` in the form `YYY-MM-DDTHH:MM:SS^^xsd:dateTime`  
 7. Fifth line - Modified:  
-  * The `modified` date must be the date that the vocabulary was last modified.  
-  * The `modified` must be of the form:  
+    * The `modified` date must be the date that the vocabulary was last modified.  
+    * The `modified` must be of the form:  
   'dcterms:modified "' + `date` + '"^^xsd:dateTime .'  
   e.g. dcterms:modified "2019-03-06"^^xsd:dateTime .  
-  * The date format must be in the form `YYYY-MM-DD`.  
+    * The date format must be in the form `YYYY-MM-DD`.  
 8. Additional properties:
-  * Additional properties may be present after the five lines.  
-  * Allowed properties are:  
+    * Additional properties may be present after the five lines.  
+    * Allowed properties are:  
     1. `skos:historyNote` - describing the history of the vocabulary  
     2. `dcterms:source` - describing the source of the vocabulary  
 
+## 6. Validate the Concepts
+The [SKOS Reference document](https://www.w3.org/TR/skos-reference/#L1228) includes integrity conditions. Integrity conditions are statements that help determine whether or not given data (for example, a vocabulary) are consistent with respect to the SKOS data model. 
 
+**1. skos:ConceptScheme is disjoint with skos:Concept**
+
+This condition states that SKOS concept schemes, or groups of SKOS concepts, must not be on the same hierarchical level as SKOS concepts and vice versa. For example, in the veggie vocab, Vegetables is a skos:ConceptScheme. This means that Vegetables must not also be a skos:Concept and one of the concepts, like Lima Bean, may not be a skos:ConceptScheme.
+
+**2. skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties**
+
+This condition states that no SKOS concept may be a member of more than one preferred label, alternate label, and hidden label.
+
+**3. A resource has no more than one value of skos:prefLabel per language tag**
+
+This condition states that no SKOS concept may have more than one preferred label for each language tag. For example, the concept summer_squash has the preferred label of “Summer Squash” in English and of “Cucurbita pepo” in Latin, and there may not be any other preferred labels in English or Latin.
+
+**4. skos:related is disjoint with the property skos:broaderTransitive**
+
+This condition states that no two SKOS concepts may be connected by both related and broader transitive relationships.
+
+**5. skos:Collection is disjoint with each of skos:Concept and skos:ConceptScheme**
+
+This condition states that SKOS collections, or labeled or ordered groups of SKOS concepts, must not be on the same hierarchical level as SKOS concepts and vice versa. For example, in the veggie vocab, Vegetables is a skos:Collection. This means that Vegetables must not also be a skos:Concept and one of the concepts, like Lima Bean, may not be a skos:Collection.
+
+**6. skos:exactMatch is disjoint with each of the properties skos:broadMatch and skos:relatedMatch**
+
+This condition states that no two SKOS concepts may be related by more than one of exact match, broader match, and related match.
