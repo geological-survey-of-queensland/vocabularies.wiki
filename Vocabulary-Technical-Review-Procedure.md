@@ -68,25 +68,66 @@ gsqtheme:conceptScheme a skos:ConceptScheme ;
     * Allowed properties are:  
     1. `skos:historyNote` - describing the history of the vocabulary  
     2. `dcterms:source` - describing the source of the vocabulary  
+    3. `dcterms:creator` - identifying the person that created the vocabulary
 
 ## 6. Validate the Concepts
-The [SKOS Reference document](https://www.w3.org/TR/skos-reference/#L1228) includes integrity conditions. Integrity conditions are statements that help determine whether or not given data (for example, a vocabulary) are consistent with respect to the SKOS data model. 
+
+## 7. Validate Concept Labels
+1. Validate that labels meeting following rules:  
+  a. **skos:prefLabel:** Only one prefLabel per language.  
+  b. **skos:altLabel**: Where the concept has legitimate and common synonyms, use skos:altLabel.  
+  c. **skos:hiddenLabel**: Where the concept has synonyms that are colloquial, vernacular, or slang synonyms, use skos:hiddenLabel.  
+```
+footwear:thongs a skos:Concept;
+  skos:prefLabel "thongs"@en;
+  skos:altLabel "flip flops"@en;
+  skos:hiddenLabel "jandal"@en;
+  skos:scopeNote "Used for footwear"@en.
+```
+
+## 8. Validate Concept Notes
+1. **skos:definition**: Check that all concepts have a skos:definition in English @en - a complete explanation of the intended meaning of a concept. Check definitions use plain English, contains correct capitalisation and punctuation, contains no colloquialisms or abbreviations, and is able to be comprehended by the reader. e.g.  
+```
+skos:definition "The process of storing and retrieving information in all fields of knowledge."@en.
+```
+2. **skos:example**: Check if the concept requires a skos:example to supply an example of the use of a concept.  
+```
+ex:organisationsOfScienceAndCulture
+skos:example "Academies of science, general museums, world fairs."@en.
+```
+3. **skos:historyNote**: Request that a history note be used when required to describe significant changes to the meaning or the form of a concept:
+```
+ex:childAbuse 
+skos:historyNote "Estab. 1975; heading was: Cruelty to children [1952-1975]"@en.
+```
+4. **skos:changeNote:** Request that a change note be used when required to document fine-grained changes to a concept, for the purposes of administration and maintenance:
+```
+ex:tomato skos:changeNote "Moved from under 'fruits' to under 'vegetables' by Horace Gray"@en.
+```
+
+## SKOS Integrity Conditions
+The [SKOS Reference document](https://www.w3.org/TR/skos-reference) includes integrity conditions. Integrity conditions are statements that help determine whether or not given data (for example, a vocabulary) are consistent with respect to the SKOS data model. 
 
 **1. skos:ConceptScheme is disjoint with skos:Concept**
 
-This condition states that SKOS concept schemes, or groups of SKOS concepts, must not be on the same hierarchical level as SKOS concepts and vice versa. For example, in the veggie vocab, Vegetables is a skos:ConceptScheme. This means that Vegetables must not also be a skos:Concept and one of the concepts, like Lima Bean, may not be a skos:ConceptScheme.
+This condition states that SKOS concept schemes, or groups of SKOS concepts, must not be on the same hierarchical level as SKOS concepts and vice versa. See https://www.w3.org/TR/skos-reference/#L1228
+
+For example, in the veggie vocab, Vegetables is a skos:ConceptScheme. This means that Vegetables must not also be a skos:Concept and one of the concepts, like Lima Bean, may not be a skos:ConceptScheme.
 
 **2. skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties**
 
-This condition states that no SKOS concept may be a member of more than one preferred label, alternate label, and hidden label.
+This condition states that no SKOS concept may be a member of more than one preferred label, alternate label, and hidden label. See https://www.w3.org/TR/skos-reference/#L1567
 
 **3. A resource has no more than one value of skos:prefLabel per language tag**
 
-This condition states that no SKOS concept may have more than one preferred label for each language tag. For example, the concept summer_squash has the preferred label of “Summer Squash” in English and of “Cucurbita pepo” in Latin, and there may not be any other preferred labels in English or Latin.
+This condition states that no SKOS concept may have more than one preferred label for each language tag. 
+See https://www.w3.org/TR/skos-reference/#L1567
+
+For example, the concept summer_squash has the preferred label of “Summer Squash” in English and of “Cucurbita pepo” in Latin, and there may not be any other preferred labels in English or Latin.
 
 **4. skos:related is disjoint with the property skos:broaderTransitive**
 
-This condition states that no two SKOS concepts may be connected by both related and broader transitive relationships.
+This condition states that no two SKOS concepts may be connected by both related and broader transitive relationships. See https://www.w3.org/TR/skos-reference/#L2422
 
 **5. skos:Collection is disjoint with each of skos:Concept and skos:ConceptScheme**
 
@@ -94,4 +135,10 @@ This condition states that SKOS collections, or labeled or ordered groups of SKO
 
 **6. skos:exactMatch is disjoint with each of the properties skos:broadMatch and skos:relatedMatch**
 
-This condition states that no two SKOS concepts may be related by more than one of exact match, broader match, and related match.
+This condition states that no two SKOS concepts may be related by more than one of exact match, broader match, and related match. See https://www.w3.org/TR/skos-reference/#L5429
+
+## What is "disjoint"?
+[Disjoint](https://en.wikipedia.org/wiki/Disjoint_sets) is a mathematical concept.  
+* Two sets are said to be disjoint sets if they have no element in common.  
+* Disjoint sets are said to be non-overlapping or non-intersecting.  
+* Disjoint sets are also said to be mutually exclusive or independent.
