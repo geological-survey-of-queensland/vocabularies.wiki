@@ -156,7 +156,18 @@ skos:historyNote "Estab. 1975; heading was: Cruelty to children [1952-1975]"@en.
 ex:tomato skos:changeNote "Moved from under 'fruits' to under 'vegetables' by Horace Gray"@en.
 ```
 
-## SKOS Integrity Conditions
+## 9. Validate Collections
+1. Check that the collection is in the format:  
+```
+data-access:closed-access-rights a skos:Collection ;
+    skos:prefLabel "Closed access rights"@en
+    skos:member data-access:embargoed,
+                data-access:metadata-only,
+                data-access:restricted .
+``` 
+2. Check if the collection members should be ordered.
+
+## 10. SKOS Integrity Conditions
 The [SKOS Reference document](https://www.w3.org/TR/skos-reference) includes integrity conditions. Integrity conditions are statements that help determine whether or not given data (for example, a vocabulary) are consistent with respect to the SKOS data model. 
 
 **1. skos:ConceptScheme is disjoint with skos:Concept**
