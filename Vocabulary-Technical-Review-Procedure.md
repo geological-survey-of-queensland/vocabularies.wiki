@@ -19,6 +19,7 @@
     * All lower case ASCII characters - letters and numbers only  
     * No spaces - use hyphens in place of spaces  
   e.g. `earth-science-data-category`  
+3. Validate that the vocabulay URI _does not_ have a trailing slash.  
 
 ## 4. Validate the RDF prefix
 1. Validate that a RDF prefix is declared for the vocabulary and is in the format:  
@@ -53,30 +54,80 @@ gsqtheme:conceptScheme a skos:ConceptScheme ;
 6. Fourth line - Created:  
     * The `created` date must be the date that the vocabulary was created.  
     * The `created` must be of the form:  
-  'dcterms:created "' + `date` + '"^^xsd:date .'  
-  e.g. dcterms:created "2019-03-06"^^xsd:date .  
+  'dct:created "' + `date` + '"^^xsd:date .'  
+  e.g. dct:created "2019-03-06"^^xsd:date .  
     * The date format must be in the form `YYYY-MM-DD`.   
     * Note: You may use a `dateTime` instead of a `date` in the form `YYY-MM-DDTHH:MM:SS^^xsd:dateTime`  
 7. Fifth line - Modified:  
     * The `modified` date must be the date that the vocabulary was last modified.  
     * The `modified` must be of the form:  
-  'dcterms:modified "' + `date` + '"^^xsd:dateTime .'  
-  e.g. dcterms:modified "2019-03-06"^^xsd:dateTime .  
+  'dct:modified "' + `date` + '"^^xsd:dateTime .'  
+  e.g. dct:modified "2019-03-06"^^xsd:dateTime .  
     * The date format must be in the form `YYYY-MM-DD`.  
 8. Additional properties:
-    * Additional properties may be present after the five lines.  
-    * Allowed properties are:  
+    * Additional properties may be present after the five lines. Allowed properties are:  
     1. `skos:historyNote` - describing the history of the vocabulary  
     2. `dcterms:source` - describing the source of the vocabulary  
     3. `dcterms:creator` - identifying the person that created the vocabulary
 
 ## 6. Validate the Concepts
+1. The vocabulary must include at least two concepts.  
+2. Each concept must be described in the form:  
+```
+gsqtheme:seismic-data a skos:Concept ;
+    skos:prefLabel "Seismic survey data"@en ;
+    skos:definition "Seismic surveys produce detailed images of..."@en ;
+    skos:inScheme gsqtheme:conceptScheme ;
+    skos:topConceptOf gsqtheme:conceptScheme ;
+    [additional-properties] .
+```
+3. First line - Declaration:  
+    * The declaration must be of the form:  
+  `prefix` + ":concept a skos:Concept ;"  
+4. Second line - concept preferred label:  
+    * The `prefLabel` must be of the form:  
+  'skos:prefLabel "' + `label` + '"@en ;'  
+  e.g. `skos:prefLabel "Open file"@en ;`  
+    * The `title` must be in sentence case (First word starts with a capital).  
+5. Third line - Definition:  
+    * The `definition` must be of the form:  
+  'skos:definition "' + `definition` + '"@en ;'  
+    * Use plain English to describe the concept.  
+6. Fourth line - In Scheme:  
+    * The `inScheme` must be of the form:  
+  'skos:inScheme ' + `prefix:conceptScheme` + ' ;' 
+6. Fifth line - Top Concept Of:  
+    * The `topConceptOf` must be of the form:  
+  'skos:topConceptOf ' + `prefix:conceptScheme` + ' ;'  
+    * topConceptOf must not be present for narrower concepts.
+7. Additional optional properties may be present. Allowed properties are:  
+   1. Created:  
+      * The `created` date must be the date that the concept was created.  
+      * The `created` must be of the form:  
+      'dct:created "' + `date` + '"^^xsd:date .'  
+      e.g. dct:created "2019-03-06"^^xsd:date .  
+      * The date format must be in the form `YYYY-MM-DD`.   
+      * Note: You may use a `dateTime` instead of a `date` in the form `YYY-MM-DDTHH:MM:SS^^xsd:dateTime`  
+   2. Modified:  
+      * The `modified` date must be the date that the concept was last modified.  
+      * The `modified` must be of the form:  
+      'dct:modified "' + `date` + '"^^xsd:dateTime .'  
+      e.g. dct:modified "2019-03-06"^^xsd:dateTime .  
+      * The date format must be in the form `YYYY-MM-DD`.  
+   3. Labels (see https://www.w3.org/TR/skos-reference/#labels):  
+      * skos:altLabel, skos:hiddenLabel  
+   4. Notes (see https://www.w3.org/TR/skos-reference/#notations):  
+      * skos:example, skos:historyNote, skos:changeNote  
+   5. Semantic relations (see https://www.w3.org/TR/skos-reference/#semantic-relations):  
+      * skos:broader, skos:narrower, skos:related  
+   5. Mapping properties (see https://www.w3.org/TR/skos-reference/#mapping):  
+      * skos:closeMatch, skos:exactMatch, skos:broadMatch, skos:narrowMatch, skos:relatedMatch  
 
 ## 7. Validate Concept Labels
-1. Validate that labels meeting following rules:  
+1. Validate that labels meet following rules:  
   a. **skos:prefLabel:** Only one prefLabel per language.  
   b. **skos:altLabel**: Where the concept has legitimate and common synonyms, use skos:altLabel.  
-  c. **skos:hiddenLabel**: Where the concept has synonyms that are colloquial, vernacular, or slang synonyms, use skos:hiddenLabel.  
+  c. **skos:hiddenLabel**: Where the concept has synonyms that are colloquial, vernacular, or slang, use skos:hiddenLabel.  
 ```
 footwear:thongs a skos:Concept;
   skos:prefLabel "thongs"@en;
