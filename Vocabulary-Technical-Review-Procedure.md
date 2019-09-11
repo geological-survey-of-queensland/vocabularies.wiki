@@ -170,6 +170,12 @@ data-access:closed-access-rights a skos:Collection ;
 ## 10. SKOS Integrity Conditions
 The [SKOS Reference document](https://www.w3.org/TR/skos-reference) includes integrity conditions. Integrity conditions are statements that help determine whether or not given data (for example, a vocabulary) are consistent with respect to the SKOS data model. 
 
+### What is "disjoint"?
+[Disjoint](https://en.wikipedia.org/wiki/Disjoint_sets) is a mathematical concept.  
+* Two sets are said to be disjoint sets if they have no element in common.  
+* Disjoint sets are said to be non-overlapping or non-intersecting.  
+* Disjoint sets are also said to be mutually exclusive or independent.
+
 **1. skos:ConceptScheme is disjoint with skos:Concept**
 
 This condition states that SKOS concept schemes, or groups of SKOS concepts, must not be on the same hierarchical level as SKOS concepts and vice versa. See https://www.w3.org/TR/skos-reference/#L1228
@@ -199,8 +205,3 @@ This condition states that SKOS collections, or labeled or ordered groups of SKO
 
 This condition states that no two SKOS concepts may be related by more than one of exact match, broader match, and related match. See https://www.w3.org/TR/skos-reference/#L5429
 
-## What is "disjoint"?
-[Disjoint](https://en.wikipedia.org/wiki/Disjoint_sets) is a mathematical concept.  
-* Two sets are said to be disjoint sets if they have no element in common.  
-* Disjoint sets are said to be non-overlapping or non-intersecting.  
-* Disjoint sets are also said to be mutually exclusive or independent.
