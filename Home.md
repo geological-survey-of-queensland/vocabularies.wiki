@@ -5,6 +5,9 @@ Welcome to the vocabularies wiki!
 * Read [How to create a vocabulary](https://github.com/geological-survey-of-queensland/vocabularies/wiki/How-to-create-a-vocabulary)  
 * Read [Vocabulary review procedure](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Vocabulary-Technical-Review-Procedure)
 
+## More technical
+* Read [Vocabulary SPARQL queries](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Vocabulary-SPARQL-queries)  
+
 ## Vocabulary resources
 * [Vocabularies of the world](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Vocabularies-of-the-world)  
 * [VocPrez Test](https://vocabs.test.gsq.digital/vocabulary/) - government users only  
