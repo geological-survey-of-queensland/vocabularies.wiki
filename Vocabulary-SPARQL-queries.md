@@ -120,4 +120,6 @@ https://vocabs.gsq.digital/endpoint?query=PREFIX%20skos%3A%3Chttp%3A%2F%2Fwww.w3
 
 ## Reference
 * SPARQL 1.1 Query Language https://www.w3.org/TR/sparql11-query  
-* [How To SPARQL](http://rdf.myexperiment.org/howtosparql)
+* [Knowledge Graph queries with step-by-step examples](https://www.stardog.com/tutorials/sparql/)  
+* [How To SPARQL](http://rdf.myexperiment.org/howtosparql)  
+* [SPARQL Wikibooks](https://en.wikibooks.org/wiki/SPARQL)
