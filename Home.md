@@ -3,7 +3,7 @@ Welcome to the vocabularies wiki!
 ## Getting started
 * Read [Why vocabularies?](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Why-Vocabularies%3F)  
 * Read [How to create a vocabulary](https://github.com/geological-survey-of-queensland/vocabularies/wiki/How-to-create-a-vocabulary)  
-* Read [Vocabulary review procedure](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Vocabulary-Technical-Review-Procedure)
+* Read [Vocabulary technical review procedure](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Vocabulary-Technical-Review-Procedure)
 
 ## More technical
 * Read [Vocabulary SPARQL queries](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Vocabulary-SPARQL-queries)  
