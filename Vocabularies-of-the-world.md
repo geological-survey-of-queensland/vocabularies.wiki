@@ -9,3 +9,4 @@ Please add vocabularies as you find them:
 * ISO 19115 https://geo-ide.noaa.gov/wiki/index.php?title=ISO_19115_and_19115-2_CodeList_Dictionaries  
 * Basel Register https://bartoc.org/  
 * British Geological Survey https://www.bgs.ac.uk/data/vocabularies/home.cfm
+* INSPIRE Code Lists http://inspire.ec.europa.eu/codelist
