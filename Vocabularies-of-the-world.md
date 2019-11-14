@@ -10,3 +10,4 @@ Please add vocabularies as you find them:
 * Basel Register https://bartoc.org/  
 * British Geological Survey https://www.bgs.ac.uk/data/vocabularies/home.cfm
 * INSPIRE Code Lists http://inspire.ec.europa.eu/codelist
+* NERC Vocabulary Server http://vocab.nerc.ac.uk/collection/
