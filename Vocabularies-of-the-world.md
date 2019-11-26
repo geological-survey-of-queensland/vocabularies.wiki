@@ -2,6 +2,7 @@ This page lists vocabularies used across the globe.
 
 Please add vocabularies as you find them:  
 * Research Vocabularies Australia https://vocabs.ands.org.au/  
+* Ontology Lookup Service (OLS) https://www.ebi.ac.uk/ols/index
 * Geoscience Australia http://ldweb.ga.gov.au/def/voc/ga/  
 * CGI Vocabularies Register http://resource.geosciml.org/def/voc/  
 * EarthResourceML Vocabularies http://resource.geosciml.org/def/voc/ (scroll down)  
