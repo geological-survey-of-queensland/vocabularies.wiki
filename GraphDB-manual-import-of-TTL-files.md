@@ -12,7 +12,7 @@ But if you need to manually load a TTL file, here are the instructions:
 ![](https://github.com/geological-survey-of-queensland/vocabularies/blob/master/images/ttl-manual-import2.png)
  
  
-### 3. Get the raw TTL file - right click the *Raw* button and copy the hyperlink
+### 3. Get the raw TTL file URL - right click the *Raw* button and copy the hyperlink
 ![](https://github.com/geological-survey-of-queensland/vocabularies/blob/master/images/ttl-manual-import3.png)
   
   
