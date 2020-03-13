@@ -8,6 +8,7 @@ Welcome to the vocabularies wiki!
 
 ## More technical
 * Read [Vocabulary SPARQL queries](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Vocabulary-SPARQL-queries)  
+* [How to manually import TTL files into GraphDB](https://github.com/geological-survey-of-queensland/vocabularies/wiki/GraphDB-manual-import-of-TTL-files)
 
 ## Vocabulary resources
 * [Vocabularies of the world](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Vocabularies-of-the-world)  
