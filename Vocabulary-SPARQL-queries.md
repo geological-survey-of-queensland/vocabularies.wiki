@@ -1,3 +1,5 @@
+*You can test these queries out against GSQ vocabs at https://vocabs.gsq.digital/sparql*
+
 ## Basic query
 
 ### Get all Concept URIs in a Concept Scheme
