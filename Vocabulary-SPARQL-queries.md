@@ -1,25 +1,29 @@
+## Basic query
 
-## Get all concepts in a concept scheme
+### Get all Concept URIs in a Concept Scheme
+
+#### Concept Scheme `<http://linked.data.gov.au/def/earth-science-data-category>`
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-SELECT ?subject 
+SELECT ?con ?pl 
 WHERE {
-  ?subject a skos:Concept;
-  skos:inScheme<http://linked.data.gov.au/def/earth-science-data-category/conceptScheme>;.
+  ?con a skos:Concept ;
+       skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
 }
 ```
 * The first part of a query is the declaration of one or more prefixes. Prefixes are not required, they just save rewriting the namespace each time you use it in a query and it makes the query easier to read.  
 * The second part of a query is SELECT, defining which variables in your query you want values returned for. Like SQL you can list these individually or use an asterisk (*) to specify that you want values returned for all variables.
 * The third part is a WHERE clause that is used to extract only those records that fulfil the specified conditions.
 
-## Get all concepts (subjects) and their preferred label (prefLabel) in a concept scheme
+## Labels
+### Get all Concepts and their preferred labels (prefLabel) in a concept scheme
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-SELECT ?subject ?prefLabel 
+SELECT ?con ?pl 
 WHERE {
-  ?subject a skos:Concept.
-  ?subject skos:prefLabel ?prefLabel.
-  ?subject skos:inScheme<http://linked.data.gov.au/def/earth-science-data-category/conceptScheme>.
+  ?con a skos:Concept .
+  ?con skos:prefLabel ?pl .
+  ?con skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
 }
 ```
 
@@ -31,60 +35,85 @@ WHERE {
 
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-SELECT ?subject ?prefLabel 
+SELECT ?con ?pl 
 WHERE {
-  ?subject a skos:Concept;
-  skos:prefLabel ?prefLabel;
-  skos:inScheme<http://linked.data.gov.au/def/earth-science-data-category/conceptScheme>.
+  ?con a skos:Concept ;
+       skos:prefLabel ?pl ;
+       skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
 }
 ```
 
-## Get all concepts, preferred label and description in English language
-```
-PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-SELECT * 
-WHERE {
-  ?subject a skos:Concept;
-  skos:prefLabel ?prefLabel;
-  skos:definition ?definition;
-  skos:inScheme<http://linked.data.gov.au/def/earth-science-data-category/conceptScheme>.
-  FILTER(lang(?prefLabel)="en" && lang(?definition)="en").
-}
-```
-
-## Get all top concepts of a concept scheme
+## Labels in particular languages
+### Get all Concepts, Preferred Labels (prefLabel) and Descriptions in English language
 ```
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?con ?pl ?desc
+WHERE {
+  ?con a skos:Concept ;
+       skos:prefLabel ?pl ;
+       skos:definition ?def ;
+       skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
+
+  FILTER(LANG(?prefLabel)="en" && LANG(?definition)="en")
+}
+```
+
+## Top Concepts
+### Get all Top Concepts of a Concept Scheme
+```
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
 SELECT ?topConcept ?prefLabel
 WHERE {
-  <http://linked.data.gov.au/def/earth-science-data-category/conceptScheme> skos:hasTopConcept ?topConcept.
-  ?topConcept skos:prefLabel ?prefLabel.
-  FILTER(lang(?prefLabel) = "en")
+  <http://linked.data.gov.au/def/earth-science-data-category> 
+    skos:hasTopConcept ?topConcept .
+  ?tc skos:prefLabel ?prefLabel .
+
+  FILTER(LANG(?prefLabel) = "en")
 }
 ```
 
 * To further simplify the query, you can use short variable names. We've re-written the above query with short variable names below.
 ```
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
 SELECT ?tc ?pl
 WHERE {
-  <http://linked.data.gov.au/def/earth-science-data-category/conceptScheme> skos:hasTopConcept ?tc.
-  ?tc skos:prefLabel ?pl.
-  FILTER(lang(?pl) = "en")
+  <http://linked.data.gov.au/def/earth-science-data-category> 
+    skos:hasTopConcept ?tc .
+  ?tc skos:prefLabel ?pl .
+
+  FILTER(LANG(?pl) = "en")
 }
 ```
 
-## Get all narrower concepts in a broader concept and order by preferred label
-It is not uncommon that the sets of results will return duplicates. If you don't want duplicates you can append DISTINCT after SELECT.
+## Narrower Concepts
+### Get all narrower concepts from a Broader Concept and order by Preferred Label
+It is not uncommon that the sets of results will return duplicates. If you don't want duplicates you can append `DISTINCT` after `SELECT`.
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-SELECT DISTINCT ?narrower ?prefLabel 
+
+SELECT DISTINCT ?narrower ?narrower_pl 
 WHERE {
-  <http://linked.data.gov.au/def/earth-science-data-category/geophysics> skos:narrower ?narrower.
-  ?narrower skos:prefLabel ?prefLabel.
-  FILTER(lang(?prefLabel) = "en")
+  <http://linked.data.gov.au/def/earth-science-data-category/geophysics> 
+    skos:narrower ?narrower .
+  ?narrower skos:prefLabel ?narrower_pl .
+
+  FILTER(LANG(?prefLabel) = "en")
 }
-ORDER BY ?prefLabel
+ORDER BY ?pl
+```
+
+## Concepts within Collections
+### Get all the Concepts within Collection `<x>`
+```
+SELECT ?con ?pl
+WHERE {
+  <x> skos:member ?con .
+  ?con skos:prefLabel ?pl .
+}
+ORDER BY ?pl
 ```
 
 ## SPARQL Endpoint as Web Service
