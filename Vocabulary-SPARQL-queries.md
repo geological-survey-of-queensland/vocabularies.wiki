@@ -147,6 +147,8 @@ Copy and paste this into your browser to try it out.
 https://vocabs.gsq.digital/endpoint?query=PREFIX%20skos%3A%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3Eselect*where%7B%3Fs%20a%20skos%3AConcept%3Bskos%3AprefLabel%20%3Fpl%3Bskos%3AinScheme%20%3Chttp%3A%2F%2Flinked.data.gov.au%2Fdef%2Fdata-access%2FconceptScheme%3E%3BFILTER(lang(%3Fpl)%3D%22en%22).%7D&Accept=application/sparql-results%2Bjson
 ```
 
+Note that VocPrez includes a query encoder option as well as a query test window (see https://vocabs.gsq.digital/sparql) so you can try out the queries in place and then encode them there for automated use.
+
 ## Reference
 * SPARQL 1.1 Query Language https://www.w3.org/TR/sparql11-query  
 * [Knowledge Graph queries with step-by-step examples](https://www.stardog.com/tutorials/sparql/)  
