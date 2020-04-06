@@ -138,7 +138,7 @@ For SELECT queries the available formats are:
 ```
 https://vocabs.gsq.digital/endpoint?query=
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-select*where{?s a skos:Concept;skos:prefLabel ?pl;skos:inScheme <http://linked.data.gov.au/def/data-access-rights/conceptScheme>;
+select*where{?s a skos:Concept;skos:prefLabel ?pl;skos:inScheme <http://linked.data.gov.au/def/data-access-rights>;
 FILTER(lang(?pl)="en").}
 &Accept=application/sparql-results+json
 ```
@@ -146,7 +146,7 @@ FILTER(lang(?pl)="en").}
 ### Here is the HTTP query with URL-encoding:
 Copy and paste this into your browser to try it out.
 ```
-https://vocabs.gsq.digital/endpoint?query=PREFIX%20skos%3A%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3Eselect*where%7B%3Fs%20a%20skos%3AConcept%3Bskos%3AprefLabel%20%3Fpl%3Bskos%3AinScheme%20%3Chttp%3A%2F%2Flinked.data.gov.au%2Fdef%2Fdata-access-rights%2FconceptScheme%3E%3BFILTER(lang(%3Fpl)%3D%22en%22).%7D&Accept=application/sparql-results%2Bjson
+https://vocabs.gsq.digital/endpoint?query=PREFIX%20skos%3A%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3Eselect*where%7B%3Fs%20a%20skos%3AConcept%3Bskos%3AprefLabel%20%3Fpl%3Bskos%3AinScheme%20%3Chttp%3A%2F%2Flinked.data.gov.au%2Fdef%2Fdata-access-rights%3E%3BFILTER(lang(%3Fpl)%3D%22en%22).%7D&Accept=application/sparql-results%2Bjson
 ```
 
 Note that VocPrez includes a query encoder option as well as a query test window (see https://vocabs.gsq.digital/sparql) so you can try out the queries in place and then encode them there for automated use.
