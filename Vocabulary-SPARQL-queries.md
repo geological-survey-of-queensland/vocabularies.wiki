@@ -7,10 +7,10 @@
 #### Concept Scheme `<http://linked.data.gov.au/def/earth-science-data-category>`
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-SELECT ?con ?pl 
+SELECT ?concept
 WHERE {
-  ?con a skos:Concept ;
-       skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
+	?concept a skos:Concept ;
+	skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
 }
 ```
 * The first part of a query is the declaration of one or more prefixes. Prefixes are not required, they just save rewriting the namespace each time you use it in a query and it makes the query easier to read.  
@@ -21,11 +21,11 @@ WHERE {
 ### Get all Concepts and their preferred labels (prefLabel) in a concept scheme
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-SELECT ?con ?pl 
+SELECT ?concept ?prefLabel 
 WHERE {
-  ?con a skos:Concept .
-  ?con skos:prefLabel ?pl .
-  ?con skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
+  ?concept a skos:Concept .
+  ?concept skos:prefLabel ?prefLabel .
+  ?concept skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
 }
 ```
 
@@ -49,15 +49,13 @@ WHERE {
 ### Get all Concepts, Preferred Labels (prefLabel) and Descriptions in English language
 ```
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-
-SELECT ?con ?pl ?desc
+SELECT ?con ?pl ?def
 WHERE {
   ?con a skos:Concept ;
        skos:prefLabel ?pl ;
        skos:definition ?def ;
        skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
-
-  FILTER(LANG(?prefLabel)="en" && LANG(?definition)="en")
+  FILTER(LANG(?pl)="en" && LANG(?def)="en")
 }
 ```
 
@@ -65,7 +63,6 @@ WHERE {
 ### Get all Top Concepts of a Concept Scheme
 ```
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-
 SELECT ?topConcept ?prefLabel
 WHERE {
   <http://linked.data.gov.au/def/earth-science-data-category> 
