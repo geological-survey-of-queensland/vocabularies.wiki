@@ -1,52 +1,86 @@
 *You can test these queries out against GSQ vocabs at https://vocabs.gsq.digital/sparql*
 
-## Basic query
+## 1. Concepts in a Concept Scheme
 
-### Get all Concept URIs in a Concept Scheme
-
-#### Concept Scheme `<http://linked.data.gov.au/def/earth-science-data-category>`
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
 SELECT ?concept
 WHERE {
-	?concept a skos:Concept ;
-	skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
+	?concept a skos:Concept .
+	?concept skos:inScheme <CONCEPT-SCHEME-URI> .
 }
 ```
-* The first part of a query is the declaration of one or more prefixes. Prefixes are not required, they just save rewriting the namespace each time you use it in a query and it makes the query easier to read.  
-* The second part of a query is SELECT, defining which variables in your query you want values returned for. Like SQL you can list these individually or use an asterisk (*) to specify that you want values returned for all variables.
-* The third part is a WHERE clause that is used to extract only those records that fulfil the specified conditions.
 
-## Labels
-### Get all Concepts and their preferred labels (prefLabel) in a concept scheme
+For example, for the Earth Science Data Category vocabulary with Concept Scheme URI of `<http://linked.data.gov.au/def/earth-science-data-category>`, the query is:
+
+```
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?concept
+WHERE {
+	?concept a skos:Concept .
+	?concept skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
+}
+```
+
+* `PREFIX`: declarations of short form of namespaces, so you can type `skos:prefLabel` instead of `http://www.w3.org/2004/02/skos/core#prefLabel`
+* `SELECT`: defining which variables in your query you want values returned. 
+  * Like SQL you can list these individually or use an asterisk (*) to specify that you want values returned for all variables.
+* `WHERE`: the graph pattern, with placeholders, used to match content in the target graph
+  * in this example, the placeholder `?concept` will match all graph elements with type `skos:Concept` and that are in the scheme `<http://linked.data.gov.au/def/earth-science-data-category>`
+
+
+## 2. Labels
+Get all Concepts and their preferred labels (prefLabel) in a Concept Scheme
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
 SELECT ?concept ?prefLabel 
 WHERE {
   ?concept a skos:Concept .
   ?concept skos:prefLabel ?prefLabel .
-  ?concept skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
+  ?concept skos:inScheme <CONCEPT-SCHEME-URI> .
 }
 ```
+* here both the URI of the Concept (`?concept`) and it's preferred label (`?prefLabel`) are returned as both are matched in the `WHERE` clause and both are requested in the `SELECT` clause
 
-* NOTE: There is a difference between a semi-colon (;) and a full-stop (.) at the end of each line in the WHERE clause.  
-* Each line is a _triple_ made up of a _subject_, a _predicate_ and an _object_.  
-* In the above query `?subject a skos:Concept;` means WHERE the `subject` `a` (is a type of) `skos concept`.  
-* A semi-colon (;) rather than a full-stop (.) can be used after each triple to replace the subject for the next triple if it is the same, leaving you only needing to define the predicate and object. This improves readability.
-* So, an easier way to write the above query is:
+
+## 3. Query compression
+SPARQL `WHERE` clause matching statements can be compressed. Instead of writing (from above):
 
 ```
-PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-SELECT ?con ?pl 
+...
 WHERE {
-  ?con a skos:Concept ;
-       skos:prefLabel ?pl ;
-       skos:inScheme <http://linked.data.gov.au/def/earth-science-data-category> .
+  ?concept a skos:Concept .
+  ?concept skos:prefLabel ?prefLabel .
+  ?concept skos:inScheme <CONCEPT-SCHEME-URI> .
 }
 ```
 
-## Labels in particular languages
-### Get all Concepts, Preferred Labels (prefLabel) and Descriptions in English language
+You can write:
+
+```
+...
+WHERE {
+  ?concept a skos:Concept ;
+           skos:prefLabel ?prefLabel ;
+           skos:inScheme <CONCEPT-SCHEME-URI> .
+}
+```
+
+Here the lines terminating with `;` carry the first part of the match over to the next line, so 
+
+```
+         skos:prefLabel ?prefLabel ;
+```
+inherits the `?concept` part to be effectively:
+
+```
+  ?concept skos:prefLabel ?prefLabel ;
+```
+
+
+## 4. Labels languages
+Get all Concepts, Preferred Labels (prefLabel) and Descriptions in English language:
+
 ```
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?con ?pl ?def
@@ -59,44 +93,48 @@ WHERE {
 }
 ```
 
-## Top Concepts
-### Get all Top Concepts of a Concept Scheme
+
+## 5. Top Concepts
+Get all Top Concepts of a Concept Scheme where the preferred label is in English:
+
 ```
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?topConcept ?prefLabel
 WHERE {
-  <http://linked.data.gov.au/def/earth-science-data-category> 
-    skos:hasTopConcept ?topConcept .
-  ?tc skos:prefLabel ?prefLabel .
+  <CONCEPT-SCHEME-URI> 
+      skos:hasTopConcept ?topConcept .
+  ?topConcept skos:prefLabel ?prefLabel .
 
   FILTER(LANG(?prefLabel) = "en")
 }
 ```
 
 * To further simplify the query, you can use short variable names. We've re-written the above query with short variable names below.
+
 ```
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?tc ?pl
 WHERE {
-  <http://linked.data.gov.au/def/earth-science-data-category> 
-    skos:hasTopConcept ?tc .
+  <CONCEPT-SCHEME-URI> 
+      skos:hasTopConcept ?tc .
   ?tc skos:prefLabel ?pl .
 
   FILTER(LANG(?pl) = "en")
 }
 ```
 
-## Narrower Concepts
-### Get all narrower concepts from a Broader Concept and order by Preferred Label
+
+## 6. Narrower Concepts
+Get all narrower concepts from a Broader Concept and order by Preferred Label.
 It is not uncommon that the sets of results will return duplicates. If you don't want duplicates you can append `DISTINCT` after `SELECT`.
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
 
 SELECT DISTINCT ?narrower ?narrower_pl 
 WHERE {
-  <http://linked.data.gov.au/def/earth-science-data-category/geophysics> 
-    skos:narrower ?narrower .
+  <CONCEPT-SCHEME-URI> 
+      skos:narrower ?narrower .
   ?narrower skos:prefLabel ?narrower_pl .
 
   FILTER(LANG(?prefLabel) = "en")
@@ -104,18 +142,60 @@ WHERE {
 ORDER BY ?pl
 ```
 
-## Concepts within Collections
-### Get all the Concepts within Collection `<x>`
+
+## 7. Concepts within Collections
+Get all the Concepts within the Collection with URI `<SOME-COLLECTION>`
 ```
 SELECT ?con ?pl
 WHERE {
-  <x> skos:member ?con .
+  <SOME-COLLECTION> skos:member ?con .
   ?con skos:prefLabel ?pl .
 }
 ORDER BY ?pl
 ```
 
-## SPARQL Endpoint as Web Service
+
+## 8. Get the top 2 levels of a vocab
+To retrieve the top 2 levels (top concepts and the their immediate narrower terms) of the Earth Science Data Category vocabulary but not the 3+ level terms, use this:
+
+```
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?con ?pl ?b
+WHERE {
+  ?con a skos:Concept ;
+       skos:prefLabel ?pl .
+
+  { ?con skos:topConceptOf <http://linked.data.gov.au/def/earth-science-data-category> }  
+  UNION
+  { ?con skos:broader/skos:topConceptOf <http://linked.data.gov.au/def/earth-science-data-category> } 
+
+  OPTIONAL { ?con skos:broader ?b }
+}
+ORDER BY ?pl
+```
+
+* `?con` is a `skos:Concept` and we retrieve it and its prefLabel
+* we then further match only:
+  * concepts (`?con`) that are top concepts of Earth Science Data Category
+    * `?con skos:topConceptOf <http://linked.data.gov.au/def/earth-science-data-category>`
+  * OR
+  * concepts (`?con`) of Earth Science Data Category that have the top concepts as broader terms
+    * `?con skos:broader/skos:topConceptOf <http://linked.data.gov.au/def/earth-science-data-category>`
+
+The ***OR*** here is effected by the `UNION` keyword, `{ CLAUSE-1 } UNION { CLAUSE-2 }`
+
+* the *path* `skos:broader/skos:topConceptOf` matches from a Concept to a Concept Scheme via a broader term, so you could write this out fully as:
+
+```
+?con skos:broader ?topConcept .
+?topConcept skos:topConceptOf ?conceptScheme .
+```
+
+* Concepts 2 steps away from the ConceptScheme, e.g. `skos:broader/skos:broader/skos:topConceptOf` are not matched above
+
+
+## 9. SPARQL Endpoint as Web Service
 You can use the SPARQL endpoint as a web service simply by sending a HTTP POST request to the endpoint URL and provide the following parameters.  (URL-encoded):
 
 * **query** - the SPARQL query string  
