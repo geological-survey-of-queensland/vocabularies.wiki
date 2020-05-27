@@ -33,33 +33,35 @@
 1. The vocabulary must include one and only one concept scheme.  
 2. The concept scheme must be described in the form:  
 ```
-gsqtheme:conceptScheme a skos:ConceptScheme ;
-    skos:prefLabel "Geoscience Dataset Theme"@en ;
-    skos:definition "A theme is used to categorise..."@en ;
-    dcterms:created "2019-03-06"^^xsd:date ;
-    dcterms:modified "2019-03-06"^^xsd:date ;
-    [additional-properties] .
+<http://linked.data.gov.au/def/gsq-dataset-theme> a owl:Ontology , skos:ConceptScheme ;
+    dct:created "2019-10-02T15:00:47"^^xsd:dateTime ;
+    dct:creator <http://linked.data.gov.au/org/gsq> ;
+    dct:modified "2019-10-09T15:16:00"^^xsd:dateTime ;
+    dct:publisher <http://linked.data.gov.au/org/gsq> ;
+    dct:source "Developed by the Geological Survey of Queensland." ;
+    skos:definition "A list of broad thematic descriptions of datasets created, received, and held by the Geological Survey of Queensland."@en ;
+    skos:prefLabel "GSQ dataset themes"@en .
 ```
 3. First line - Declaration:  
     * The declaration must be of the form:  
-  `prefix` + ":conceptScheme a skos:ConceptScheme ;"  
-4. Second line - Vocab Title:  
+  `URI` + "a owl:Ontology , a skos:ConceptScheme;"  
+4. Vocab Title:  
     * The `title` must be of the form:  
   'skos:prefLabel "' + `title` + '"@en ;'  
-  e.g. `skos:prefLabel "Data Access Rights"@en ;`  
+  e.g. `skos:prefLabel "GSQ dataset themes"@en ;`  
     * The `title` must be in proper case (every word starts with a capital).  
-5. Third line - Definition:  
+5. Definition:  
     * The `definition` must be of the form:  
   'skos:definition "' + `definition` + '"@en ;'  
     * Use plain English to describe the content of the vocabulary.  
-6. Fourth line - Created:  
+6. Created:  
     * The `created` date must be the date that the vocabulary was created.  
     * The `created` must be of the form:  
   'dct:created "' + `date` + '"^^xsd:date .'  
   e.g. dct:created "2019-03-06"^^xsd:date .  
     * The date format must be in the form `YYYY-MM-DD`.   
     * Note: You may use a `dateTime` instead of a `date` in the form `YYY-MM-DDTHH:MM:SS^^xsd:dateTime`  
-7. Fifth line - Modified:  
+7. Modified:  
     * The `modified` date must be the date that the vocabulary was last modified.  
     * The `modified` must be of the form:  
   'dct:modified "' + `date` + '"^^xsd:dateTime .'  
@@ -69,38 +71,41 @@ gsqtheme:conceptScheme a skos:ConceptScheme ;
     * Additional properties may be present after the five lines. Allowed properties are:  
     1. `skos:historyNote` - describing the history of the vocabulary  
     2. `dcterms:source` - describing the source of the vocabulary  
-    3. `dcterms:creator` - identifying the person that created the vocabulary
+    3. `dcterms:creator` - identifying the person or entity that created the vocabulary
+    3. `dcterms:publisher` - identifying the person or entity that published the vocabulary
 
 ## 6. Validate the Concepts
 1. The vocabulary must include at least two concepts.  
 2. Each concept must be described in the form:  
 ```
-gsqtheme:seismic-data a skos:Concept ;
-    skos:prefLabel "Seismic survey data"@en ;
-    skos:definition "Seismic surveys produce detailed images of..."@en ;
-    skos:inScheme gsqtheme:conceptScheme ;
-    skos:topConceptOf gsqtheme:conceptScheme ;
+gsqth:administrative-data a skos:Concept ;
+    skos:definition "Ancillary information regarding the administration of Queensland Resources such as administrative boundaries, resource permits, legislation, and information about organisations such as DNRME and GSQ."@en ;
+    skos:inScheme <http://linked.data.gov.au/def/gsq-dataset-theme> ;
+    skos:prefLabel "Administrative data"@en ;
+    skos:topConceptOf <http://linked.data.gov.au/def/gsq-dataset-theme> .
     [additional-properties] .
 ```
 3. First line - Declaration:  
     * The declaration must be of the form:  
   `prefix` + ":concept a skos:Concept ;"  
-4. Second line - concept preferred label:  
+4. Concept preferred label:  
     * The `prefLabel` must be of the form:  
   'skos:prefLabel "' + `label` + '"@en ;'  
   e.g. `skos:prefLabel "Open file"@en ;`  
     * The `title` must be in sentence case (First word starts with a capital).  
-5. Third line - Definition:  
+5. Definition:  
     * The `definition` must be of the form:  
   'skos:definition "' + `definition` + '"@en ;'  
     * Use plain English to describe the concept.  
-6. Fourth line - In Scheme:  
+6. In Scheme:  
     * The `inScheme` must be of the form:  
-  'skos:inScheme ' + `prefix:conceptScheme` + ' ;' 
-6. Fifth line - Top Concept Of:  
+  'skos:inScheme ' + `URI` + ' ;' 
+6. Top Concept Of or Broader:  
     * The `topConceptOf` must be of the form:  
-  'skos:topConceptOf ' + `prefix:conceptScheme` + ' ;'  
+  'skos:topConceptOf ' + `URI` + ' ;'  
     * topConceptOf must not be present for narrower concepts.
+    * The `Broader` must be of the form:  
+  'skos:broader ' + `prefix` + 'broader concept' + ;'  
 7. Additional optional properties may be present. Allowed properties are:  
    1. Created:  
       * The `created` date must be the date that the concept was created.  
@@ -136,6 +141,7 @@ footwear:thongs a skos:Concept;
   skos:hiddenLabel "jandal"@en;
   skos:scopeNote "Used for footwear"@en.
 ```
+2. Validate that labels are unique to a single concept e.g. Concept X cannot have an altLabel "Example" if Concept Y has an altLabel, prefLabel or hiddenLabel of "Example"
 
 ## 8. Validate Concept Notes
 1. **skos:definition**: Check that all concepts have a skos:definition in English @en - a complete explanation of the intended meaning of a concept. Check definitions use plain English, contains correct capitalisation and punctuation, contains no colloquialisms or abbreviations, and is able to be comprehended by the reader. e.g.  
