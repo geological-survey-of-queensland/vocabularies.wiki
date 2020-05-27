@@ -1,6 +1,7 @@
 ## 1. Validate the vocabulary syntax
 1. Validate that the vocabulary RDF file is in the correct TTL syntax. Using http://ttl.summerofcode.be/  
-2. Format the TTL using Skosify http://demo.seco.tkk.fi/skosify/skosify  
+2. Format the TTL using Skosify http://demo.seco.tkk.fi/skosify/skosify
+3. Perform high detail disjoint check on vocabulary content using http://labs.sparna.fr/skos-testing-tool/result
 
 ## 2. Verify that the vocabulary name is appropriate
 1. Verify that the vocabulary name reflects the vocabulary content.
