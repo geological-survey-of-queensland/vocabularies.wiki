@@ -1,5 +1,6 @@
 # How to create a vocabulary
 <img src="https://github.com/geological-survey-of-queensland/vocabularies/raw/master/images/vocabulary-build-pull-workflow.png" style="width:100%;" alt="Vocabulary build and pull process" />  
+
 **Fig. 1: Vocabulary build and pull process**
 
 1. Select the vocabulary editor of your choice.
