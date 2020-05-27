@@ -1,7 +1,6 @@
 # How to create a vocabulary
 <img src="https://github.com/geological-survey-of-queensland/vocabularies/raw/master/images/vocabulary-build-pull-workflow.png" style="width:100%;" alt="Vocabulary build and pull process" />  
-
-**Fig. 2: Vocabulary build and pull process**
+**Fig. 1: Vocabulary build and pull process**
 
 1. Select the vocabulary editor of your choice.
 2. Create the vocabulary using the [SKOS Simple Knowledge Organization System](https://www.w3.org/TR/skos-reference/). See also the [SKOS Primer](https://www.w3.org/TR/skos-primer/) for the basics. NOTE: Always first check if there is an international or national vocabulary (see [Vocabularies of the World](https://github.com/geological-survey-of-queensland/vocabularies/wiki/Vocabularies-of-the-world)).  
