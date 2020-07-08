@@ -113,7 +113,6 @@ WHERE {
 
 ```
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-
 SELECT ?tc ?pl
 WHERE {
   <CONCEPT-SCHEME-URI> 
@@ -130,7 +129,6 @@ Get all narrower concepts from a Broader Concept and order by Preferred Label.
 It is not uncommon that the sets of results will return duplicates. If you don't want duplicates you can append `DISTINCT` after `SELECT`.
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-
 SELECT DISTINCT ?narrower ?narrower_pl 
 WHERE {
   <CONCEPT-SCHEME-URI> 
@@ -146,6 +144,7 @@ ORDER BY ?pl
 ## 7. Concepts within Collections
 Get all the Concepts within the Collection with URI `<SOME-COLLECTION>`
 ```
+PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
 SELECT ?con ?pl
 WHERE {
   <SOME-COLLECTION> skos:member ?con .
