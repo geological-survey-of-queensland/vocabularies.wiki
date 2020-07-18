@@ -193,8 +193,23 @@ The ***OR*** here is effected by the `UNION` keyword, `{ CLAUSE-1 } UNION { CLAU
 
 * Concepts 2 steps away from the ConceptScheme, e.g. `skos:broader/skos:broader/skos:topConceptOf` are not matched above
 
+## 9. Using OPTIONAL to get concepts that have null values in variables
 
-## 9. SPARQL Endpoint as Web Service
+Some concepts have null values for variables like **altLabel**. If you don't wrap the query with `OPTIONAL`, then only the concepts that contain a value will return. See the use of `OPTIONAL` for both **?defintion** and **?altLabel** below.
+
+````
+PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
+SELECT ?concept ?prefLabel ?definition ?altLabel
+WHERE {
+  ?concept a skos:Concept .
+  ?concept skos:prefLabel ?prefLabel .
+  optional {?concept skos:definition ?definition} .
+  optional {?concept skos:altLabel ?altLabel} .
+  ?concept skos:inScheme <http://linked.data.gov.au/def/borehole-design> .
+}
+````
+
+## 10. SPARQL Endpoint as Web Service
 You can use the SPARQL endpoint as a web service simply by sending a HTTP POST request to the endpoint URL and provide the following parameters.  (URL-encoded):
 
 * **query** - the SPARQL query string  
