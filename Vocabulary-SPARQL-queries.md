@@ -142,6 +142,7 @@ ORDER BY ?pl
 
 Alternatively, use **skos:broader**:
 ```
+PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
 SELECT ?c ?p
 WHERE {
    ?c a skos:Concept.
