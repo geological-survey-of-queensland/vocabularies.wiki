@@ -140,6 +140,15 @@ WHERE {
 ORDER BY ?pl
 ```
 
+Alternatively, use **skos:broader**:
+```
+SELECT ?c ?p
+WHERE {
+   ?c a skos:Concept.
+   ?c skos:prefLabel ?p.
+   ?c skos:broader <http://linked.data.gov.au/def/geoadminfeatures/MapSeries>.
+} order by ?p
+```
 
 ## 7. Concepts within Collections
 Get all the Concepts within the Collection with URI `<SOME-COLLECTION>`
