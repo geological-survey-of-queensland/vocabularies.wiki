@@ -48,7 +48,7 @@ A. To enable information discovery & exchange for both human and machine.
 1. Look for international or national vocabularies at such places as:  
     a. Research Vocabularies Australia https://vocabs.ands.org.au/  
     a. Geoscience Australia http://ldweb.ga.gov.au/def/voc/ga/  
-    a. ISO 19115 https://geo-ide.noaa.gov/wiki/index.php?title=ISO_19115_and_19115-2_CodeList_Dictionaries  
+    a. ISO 19115 https://wiki.esipfed.org/ISO_19115_and_19115-2_CodeList_Dictionaries  
     a. Basel Register https://bartoc.org/  
 1. Harvest from lookup lists from existing systems (e.g. MERLIN, GEM)
 1. Use the [SKOS](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) notation to create the vocabulary
