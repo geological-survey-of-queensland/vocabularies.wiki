@@ -211,11 +211,12 @@ Some concepts have null values for variables like **altLabel**. If you don't wra
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
 SELECT ?concept ?prefLabel ?definition ?altLabel
 WHERE {
-  ?concept a skos:Concept .
-  ?concept skos:prefLabel ?prefLabel .
-  optional {?concept skos:definition ?definition} .
-  optional {?concept skos:altLabel ?altLabel} .
-  ?concept skos:inScheme <http://linked.data.gov.au/def/borehole-design> .
+  ?concept a skos:Concept ;
+           skos:inScheme <http://linked.data.gov.au/def/borehole-design> .
+           skos:prefLabel ?prefLabel .
+
+  OPTIONAL { ?concept skos:definition ?definition } .
+  OPTIONAL { ?concept skos:altLabel ?altLabel } .
 }
 ````
 
@@ -238,8 +239,14 @@ For SELECT queries the available formats are:
 ```
 https://vocabs.gsq.digital/endpoint?query=
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
-select*where{?s a skos:Concept;skos:prefLabel ?pl;skos:inScheme <http://linked.data.gov.au/def/data-access-rights>;
-FILTER(lang(?pl)="en").}
+SELECT * 
+WHERE {
+   ?s a skos:Concept;
+      skos:prefLabel ?pl;
+      skos:inScheme <http://linked.data.gov.au/def/data-access-rights>;
+
+   FILTER(lang(?pl)="en").
+}
 ```
 
 ### Here is the HTTP query with URL-encoding:
